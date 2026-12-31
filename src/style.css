@@ -123,11 +123,11 @@ main { position: relative; z-index: 1; }
 /* A neutral shade behind the words only, so they read over any frame of the scene. */
 .ch::before { content: ''; position: absolute; inset: 0 35% 0 0; pointer-events: none; background: linear-gradient(90deg, rgb(7 8 13 / 0.72), rgb(7 8 13 / 0.55) 55%, rgb(7 8 13 / 0)); }
 .copy { position: relative; z-index: 2; max-width: 34rem; }
-.label { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; font-size: 14px; font-weight: 500; color: var(--text-2); }
+.label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin: 0 0 16px; font-size: 14px; font-weight: 500; color: var(--text-2); }
 .num { font-variant-numeric: tabular-nums; color: var(--candle); }
 /* Baybayin, the old Tagalog script, as the chapter names' second voice */
 .bay { font-family: 'Noto Sans Tagalog', var(--font-ui); font-weight: 400; }
-.label .bay { font-size: 15px; line-height: 1; color: var(--muted); }
+.label .bay { font-size: 15px; line-height: 1; color: var(--muted); white-space: nowrap; }
 
 /* ---------- the hero: the name standing in the grass, the chapters counted under it ---------- */
 .mark {
@@ -156,7 +156,7 @@ html.is-live .mark { opacity: 0; }
 .stats dt { font-size: 13px; color: var(--text-2); }
 
 /* the last chapter's word, standing on its end */
-.vword { position: absolute; z-index: 2; right: clamp(56px, 7vw, 120px); top: 50%; translate: 0 -50%; margin: 0; writing-mode: vertical-rl; pointer-events: none; font: 400 clamp(72px, 9vw, 150px)/1 var(--font-display); color: var(--text); opacity: 0.9; }
+.vword { position: absolute; z-index: 2; right: clamp(56px, 7vw, 120px); top: 0; bottom: 0; height: max-content; margin: auto 0; writing-mode: vertical-rl; pointer-events: none; font: 400 clamp(48px, min(9vw, 18svh), 150px)/1 var(--font-display); color: var(--text); opacity: 0.9; }
 h1, h2 { margin: 0; font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
 h1 { font-size: clamp(40px, 6.2vw, 80px); line-height: 1.03; letter-spacing: -0.025em; }
 h2 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.06; letter-spacing: -0.02em; }
