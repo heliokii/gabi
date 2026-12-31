@@ -44,7 +44,7 @@ Off until the visitor presses **Sound** in the top bar. Lake water, crickets, ra
 - `src/textures.js`: canvas-painted stone, wood, tiles, capiz, moon
 - `src/foreground.js`: the lit SVG near things at each chapter's edge: reeds, banana leaves, candles, walls, bougainvillea, a parol
 - `src/sound.js`: the synthesized soundscape
-- `public/og.jpg`: share preview. Set `og:image` in `index.html` to an absolute URL once the site has a domain.
+- `public/og.jpg`: share preview. `index.html` points `og:image` at the live domain; change it there if the site moves.
 
 ## Credits
 
