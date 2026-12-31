@@ -20,6 +20,13 @@ if (!live || reduced) root.classList.add('is-static');
 const sections = $$('[data-shot]');
 drawForeground();
 
+/* A chapter link lands where the camera takes that chapter's shot: its section centred (path.js anchorsFor). */
+const placeAnchors = () => sections.slice(1).forEach((s) => { s.style.scrollMarginTop = `${(window.innerHeight - s.offsetHeight) / 2}px`; });
+const placer = new ResizeObserver(placeAnchors);
+sections.forEach((s) => placer.observe(s));
+window.addEventListener('resize', placeAnchors);
+placeAnchors();
+
 /* ---------- smooth scroll (wheel steps become a glide, as on a trackpad) ---------- */
 let lenis = null;
 if (!reduced) {
