@@ -195,7 +195,13 @@ html:not(.is-static) .fg { position: fixed; }
 .note-title { position: absolute; z-index: 1; left: 20px; bottom: 16px; margin: 0; font: 400 clamp(22px, 2vw, 30px)/1.1 var(--font-display); color: var(--text); }
 .note figcaption { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--text-2); }
 .note-n { flex: none; font-variant-numeric: tabular-nums; color: var(--muted); }
-html.is-static:not(.is-live) .note-img { aspect-ratio: auto; height: auto; min-height: 120px; }
+/* no scene to photograph (Data Saver, no WebGL): the cards are their words, not empty frames */
+html.is-static .note-img:has(canvas:not([width])) { aspect-ratio: auto; height: auto; min-height: 0; padding: 24px 20px 16px; }
+html.is-static .note-img:has(canvas:not([width]))::after, html.is-static .note canvas:not([width]) { display: none; }
+html.is-static .note-img:has(canvas:not([width])) .note-title { position: static; }
+html.is-static .note:has(canvas:not([width])) { grid-template-rows: auto auto; align-content: start; }
+html.is-static .notes-grid:has(canvas:not([width])) { grid-template-columns: 1fr; }
+html.is-static .note--big:has(canvas:not([width])) { grid-row: auto; }
 
 .craft-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .craft-grid li { grid-column: span 2; min-height: 240px; display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
