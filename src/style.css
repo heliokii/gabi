@@ -155,8 +155,15 @@ html.is-live .mark { opacity: 0; }
 .stats dd { margin: 0; font: 400 clamp(36px, 3.4vw, 48px)/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--text); }
 .stats dt { font-size: 13px; color: var(--text-2); }
 
+/* landscape phones: chapter 1's words and figures share one screen */
+@media (max-height: 520px) {
+  .ch--lawa { gap: 24px; }
+  .ch--lawa .copy p:not(.label) { margin-top: 16px; }
+  .stats div { padding-top: 12px; }
+}
+
 /* the last chapter's word, standing on its end */
-.vword { position: absolute; z-index: 2; right: clamp(56px, 7vw, 120px); top: 0; bottom: 0; height: max-content; margin: auto 0; writing-mode: vertical-rl; pointer-events: none; font: 400 clamp(48px, min(9vw, 18svh), 150px)/1 var(--font-display); color: var(--text); opacity: 0.9; }
+.vword { position: absolute; z-index: 2; right: clamp(56px, 7vw, 120px); top: 0; bottom: 0; height: max-content; margin: auto 0; writing-mode: vertical-rl; pointer-events: none; font: 400 clamp(48px, min(9vw, 16svh), 150px)/1 var(--font-display); color: var(--text); opacity: 0.9; }
 h1, h2 { margin: 0; font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
 h1 { font-size: clamp(40px, 6.2vw, 80px); line-height: 1.03; letter-spacing: -0.025em; }
 h2 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.06; letter-spacing: -0.02em; }
