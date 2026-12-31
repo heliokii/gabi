@@ -113,6 +113,13 @@ main { position: relative; z-index: 1; }
 .ch--hero h1 { font-size: clamp(40px, 4.2vw, 60px); }
 .ch--hero .lede { max-width: 30rem; }
 .ch--hero .btn { margin-top: 32px; }
+/* a short screen: tighter words, so the way in stays on the first screen */
+@media (max-height: 700px) {
+  .ch.ch--hero { padding-top: 88px; }
+  .ch--hero h1 { font-size: clamp(36px, min(8svh, 4.2vw), 60px); }
+  .ch--hero .copy p.lede { margin-top: 16px; }
+  .ch--hero .btn { margin-top: 20px; }
+}
 /* A neutral shade behind the words only, so they read over any frame of the scene. */
 .ch::before { content: ''; position: absolute; inset: 0 35% 0 0; pointer-events: none; background: linear-gradient(90deg, rgb(7 8 13 / 0.72), rgb(7 8 13 / 0.55) 55%, rgb(7 8 13 / 0)); }
 .copy { position: relative; z-index: 2; max-width: 34rem; }
@@ -239,6 +246,7 @@ html.is-static:not(.is-live) .ch:not(.ch--hero) { background: linear-gradient(rg
   .ch::before { inset: 0; background: linear-gradient(90deg, rgb(7 8 13 / 0.72), rgb(7 8 13 / 0.4)); }
   .ch--hero { min-height: max(100svh, 760px); padding-top: 112px; }
   .mark { bottom: 132px; font-size: 30vw; }
+  .ch--hero .btn { margin-top: max(32px, 13svh); } /* below the name on the lake, not across it */
   .bay-v { top: 112px; right: 44px; font-size: 28px; gap: 8px; }
   .index { gap: 20px; }
   .index a { font-size: 0; gap: 0; } /* numerals only */

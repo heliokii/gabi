@@ -68,6 +68,8 @@ export function start(canvas, sections, { onFirstFrame, onLost, still = false } 
       window.innerHeight,
       Math.max(1, document.documentElement.scrollHeight - window.innerHeight),
     );
+    const lede = sections[0].querySelector('.lede');
+    world.fitName(window.innerWidth / window.innerHeight, (lede.offsetTop + lede.offsetParent.offsetTop + lede.offsetHeight) / window.innerHeight);
   };
   const resize = () => {
     const w = window.innerWidth, h = window.innerHeight;

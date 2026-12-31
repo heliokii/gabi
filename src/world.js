@@ -5,7 +5,7 @@ import * as L from './layout.js';
 import * as T from './textures.js';
 import { FOG_UNIFORMS, HEIGHT_FOG, patchFog } from './fog.js';
 import { rope, hang, step } from './rope.js';
-import { WAYPOINTS } from './path.js';
+import { WAYPOINTS, poseAt } from './path.js';
 
 export const FOG_COLOR = '#121826';
 export const FOG_DENSITY = 0.0085;
@@ -228,6 +228,7 @@ const SKY = {
 
 export function buildWorld(scene, { reflectScale = 0.5 } = {}) {
   const updates = [];
+  let fit = 1, fitName; // how much of its size the lake name keeps, set from the page's layout
   let dt = 0, lastT = 0; // seconds since the last update; 0 while the town is held still
   const glows = [];
   const add = (o) => { scene.add(o); return o; };
@@ -349,11 +350,23 @@ export function buildWorld(scene, { reflectScale = 0.5 } = {}) {
     name.position.set(L.MARK.x, -1, L.MARK.z); // feet just under the water line
     name.lookAt(cx, -1, cz);
     const wide = Math.tan(THREE.MathUtils.degToRad(WAYPOINTS[0].fov / 2)) * (16 / 9);
+    // narrower screens see less of the far shore: shrink about the centre line, so the word keeps its place in the frame
+    const widthScale = (fov, aspect) => Math.min(1, (Math.tan(THREE.MathUtils.degToRad(fov / 2)) * aspect) / wide);
+    /* On a short screen the words reach down over the far water: shrink the name until it stands under
+       them, and leave it out if that would make it a smudge. `clear` is the words' foot, 0 to 1 down the screen. */
+    fitName = (aspect, clear) => {
+      const shot = poseAt(0, aspect), cam = new THREE.PerspectiveCamera(shot.fov, aspect, 0.1, 1400);
+      cam.position.copy(shot.position);
+      cam.lookAt(shot.target);
+      cam.updateMatrixWorld();
+      const screenY = (y) => (1 - new THREE.Vector3(L.MARK.x, y, L.MARK.z).project(cam).y) / 2;
+      const foot = screenY(0), room = (foot - clear) / (foot - screenY(h * widthScale(shot.fov, aspect)));
+      fit = room < 0.3 ? 0 : Math.min(1, room);
+    };
     updates.push((t, p, cam) => {
       name.material.opacity = on(p, 0, 0.6);
-      name.visible = name.material.opacity > 0.01;
-      // narrower screens see less of the far shore: shrink about the centre line, so the word keeps its place in the frame
-      name.scale.setScalar(Math.min(1, (Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.aspect) / wide));
+      name.visible = name.material.opacity > 0.01 && fit > 0;
+      name.scale.setScalar(widthScale(cam.fov, cam.aspect) * fit);
     });
   }
   const moon = add(new THREE.Mesh(new THREE.SphereGeometry(L.MOON.r, 48, 24),
@@ -830,5 +843,6 @@ export function buildWorld(scene, { reflectScale = 0.5 } = {}) {
       for (const u of updates) u(t, p, camera, scale);
     },
     setSize(w, h) { water.getRenderTarget().setSize(Math.round(w * reflectScale), Math.round(h * reflectScale)); },
+    fitName: (aspect, clear) => fitName(aspect, clear),
   };
 }
