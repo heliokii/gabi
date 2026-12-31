@@ -59,10 +59,13 @@ export function start(canvas, sections, { onFirstFrame, onLost, still = false } 
 
   let anchors = [0, 1];
   let bufferH = 1;
+  let coveredAt = Infinity; // the scroll position past which the opaque craft section hides the whole canvas
   let dirty = true;
   const measure = () => {
     dirty = true;
     const y = window.scrollY;
+    const craft = document.getElementById('craft');
+    coveredAt = craft ? craft.getBoundingClientRect().top + y : Infinity;
     anchors = anchorsFor(
       sections.map((s) => { const r = s.getBoundingClientRect(); return { top: r.top + y, height: r.height }; }),
       window.innerHeight,
@@ -102,6 +105,7 @@ export function start(canvas, sections, { onFirstFrame, onLost, still = false } 
     requestAnimationFrame(frame);
     const gap = (now - last) / 1000, dt = Math.min(gap, 0.05);
     last = now;
+    if (window.scrollY >= coveredAt && !first) return; // nothing of the scene shows: spare the GPU
     if (still) {
       const shot = Math.round(progressAt(window.scrollY, anchors));
       if (shot === p && !dirty) return;
